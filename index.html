@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김동명 · 사업운영 포트폴리오</title>
+<meta name="description" content="운영 문제를 숫자로 찾고, 필요한 도구는 직접 만드는 사업운영 포트폴리오">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Oswald:wght@500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B0A10; --panel: #15131D; --panel2: #1C1928; --line: #2A2638; --text: #F1EFF8; --sub: #A9A5BC; --mute: #6F6A86;
+  --point: #A898FF; --pink: #FF7AB6; --mint: #6FE3C1; --todo: #FFB38A;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', sans-serif; line-height: 1.7;
+       word-break: keep-all; -webkit-font-smoothing: antialiased;
+       background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+       background-size: 44px 44px; }
+a { color: inherit; text-decoration: none; }
+.todo { color: var(--todo); border-bottom: 1px dashed var(--todo); }
+
+.topbar { position: fixed; top: 18px; left: 20px; z-index: 20; display: flex; gap: 8px; }
+.pill { border: 1px solid var(--line); background: rgba(21,19,29,.85); backdrop-filter: blur(8px); border-radius: 999px;
+        padding: 8px 16px; font-size: 12px; color: var(--sub); }
+.pill b { color: var(--text); font-family: 'Oswald', sans-serif; letter-spacing: .08em; margin-left: 6px; font-size: 13px; }
+.dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 12px; }
+.dots a { width: 9px; height: 9px; border-radius: 50%; background: var(--line); position: relative; transition: .2s; }
+.dots a.on { background: var(--pink); box-shadow: 0 0 0 4px rgba(255,122,182,.18); }
+.dots a span { position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-size: 11px; font-family: 'Oswald', sans-serif;
+               letter-spacing: .1em; color: var(--sub); white-space: nowrap; opacity: 0; transition: .2s; }
+.dots a.on span, .dots a:hover span { opacity: 1; }
+
+.sec { position: relative; min-height: 100vh; padding: 110px 64px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px;
+       align-items: start; max-width: 1360px; margin: 0 auto; overflow: hidden; }
+.ghost { position: absolute; left: 40px; bottom: 30px; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(70px, 12vw, 170px);
+         line-height: .9; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.07); pointer-events: none; letter-spacing: .02em; z-index: 0; }
+.left { position: sticky; top: 110px; z-index: 1; }
+.right { z-index: 1; }
+.label { font-family: 'Oswald', sans-serif; letter-spacing: .14em; font-size: 13px; color: var(--pink); }
+h1 { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.25; font-weight: 900; margin: 12px 0 18px; letter-spacing: -1px; }
+h2 { font-size: clamp(30px, 3.6vw, 46px); line-height: 1.25; font-weight: 900; margin: 10px 0 10px; letter-spacing: -1px; }
+.lead { font-size: 17px; color: var(--point); font-weight: 700; margin: 0 0 18px; }
+p { color: var(--sub); font-size: 15.5px; margin: 0 0 16px; }
+.points { list-style: none; padding: 0; margin: 18px 0 0; }
+.points li { padding: 10px 0 10px 22px; position: relative; font-size: 15px; color: var(--sub); border-bottom: 1px solid var(--line); }
+.points li::before { content: ""; position: absolute; left: 2px; top: 20px; width: 8px; height: 8px; border-radius: 2px; background: var(--pink); }
+.points b { color: var(--text); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.chip { font-family: 'Oswald', sans-serif; letter-spacing: .08em; font-size: 12px; padding: 6px 12px; border-radius: 8px;
+        border: 1px solid var(--line); color: var(--sub); }
+
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.num { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.num .n { font-family: 'Oswald', sans-serif; font-size: 28px; font-weight: 700; color: var(--text); letter-spacing: .01em; }
+.num .n em { font-style: normal; color: var(--pink); }
+.num .l { font-size: 12.5px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
+.ba { display: flex; align-items: center; gap: 16px; margin: 22px 0 6px; flex-wrap: wrap; }
+.ba .b { font-family: 'Oswald', sans-serif; font-size: 44px; font-weight: 700; color: var(--mute); }
+.ba .a { font-family: 'Oswald', sans-serif; font-size: 56px; font-weight: 700; background: linear-gradient(90deg, var(--point), var(--pink));
+         -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ba .arr { color: var(--mute); font-size: 28px; }
+.ba .c { width: 100%; font-size: 13px; color: var(--mute); }
+
+.term { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.term .tb { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: var(--panel2); border-bottom: 1px solid var(--line); }
+.term .tb i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.term .tb i:nth-child(1) { background: #FF5F57; } .term .tb i:nth-child(2) { background: #FEBC2E; } .term .tb i:nth-child(3) { background: #28C840; }
+.term .tb span { margin: 0 auto; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mute); }
+.term pre { margin: 0; padding: 20px 22px; font-family: 'JetBrains Mono', 'Noto Sans KR', monospace; font-size: 13.5px; line-height: 1.9; color: var(--sub);
+            min-height: 252px; white-space: pre-wrap; }
+.term .pr { color: var(--pink); } .term .ok { color: var(--mint); } .term .hl { color: var(--text); }
+.cursor { display: inline-block; width: 8px; height: 15px; background: var(--text); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.career { margin-top: 26px; border-top: 1px solid var(--line); }
+.job { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.job .when { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mute); padding-top: 3px; }
+.job .co { font-weight: 900; font-size: 16px; } .job .co small { font-weight: 500; color: var(--sub); font-size: 13px; margin-left: 6px; }
+.job ul { margin: 6px 0 0; padding-left: 16px; color: var(--sub); font-size: 14px; }
+.btns { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+.btn { padding: 12px 20px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid var(--line); }
+.btn.main { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.shot { margin: 0 0 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+        box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.shot .tb { display: flex; gap: 6px; padding: 9px 12px; background: var(--panel2); }
+.shot .tb i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot figcaption { font-size: 12.5px; color: var(--mute); padding: 9px 12px; border-top: 1px solid var(--line); }
+.shot2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 22px 0 4px; }
+.flow .f { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; }
+.flow .f .k { font-family: 'Oswald', sans-serif; font-size: 11px; letter-spacing: .1em; color: var(--mute); }
+.flow .f .h { font-weight: 900; font-size: 13.5px; margin-top: 2px; }
+.flow .f .d { font-size: 12px; color: var(--sub); line-height: 1.5; margin-top: 4px; }
+.flow .f:last-child { border-color: var(--pink); background: rgba(255,122,182,.08); }
+
+.tools { display: grid; gap: 14px; }
+.tool { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+.tool h3 { margin: 0 0 6px; font-size: 18px; }
+.tool p { margin: 0 0 8px; font-size: 14.5px; }
+.tool .k { font-size: 13px; color: var(--mint); font-weight: 700; }
+
+.steps { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.step .k { font-family: 'Oswald', sans-serif; color: var(--pink); font-size: 14px; letter-spacing: .1em; }
+.step h3 { margin: 4px 0 6px; font-size: 16px; } .step p { margin: 0; font-size: 13.5px; }
+.note { font-size: 13px; color: var(--mute); margin-top: 18px; }
+.big-mail { font-family: 'Oswald', sans-serif; font-size: clamp(26px, 3vw, 38px); margin: 14px 0 0; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cursor { animation: none; } html { scroll-behavior: auto; } }
+
+@media (max-width: 960px) {
+  .sec { grid-template-columns: 1fr; padding: 90px 20px 70px; gap: 28px; min-height: auto; }
+  .left { position: static; }
+  .sec .right { order: -1; }
+  .dots { display: none; }
+  .ghost { left: 16px; bottom: 10px; }
+  .flow { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .nums { grid-template-columns: 1fr; }
+  .job { grid-template-columns: 1fr; gap: 2px; }
+  .shot2, .steps { grid-template-columns: 1fr; }
+  .topbar { left: 12px; top: 12px; }
+}
+
+.proc { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.proc .row { display: grid; grid-template-columns: 34px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.proc .row:last-child { border-bottom: 0; }
+.proc .i { width: 34px; height: 34px; border-radius: 10px; background: var(--panel2); display: grid; place-items: center;
+           font-family: 'Oswald', sans-serif; color: var(--pink); font-size: 14px; }
+.proc .row.ai .i { background: linear-gradient(135deg, var(--point), var(--pink)); color: #fff; }
+.proc .h { font-weight: 900; font-size: 15px; } .proc .d { font-size: 13px; color: var(--sub); line-height: 1.55; }
+.proc .tag { display: inline-block; font-size: 11px; font-family: 'Oswald', sans-serif; letter-spacing: .08em; color: var(--mint);
+             border: 1px solid rgba(111,227,193,.35); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+
+/* ---------- 첫 진입 화면 ---------- */
+#intro { position: fixed; inset: 0; z-index: 100; pointer-events: auto; }
+#intro .half { position: absolute; left: 0; right: 0; height: 50.5%; background: #07060B; transition: transform .9s cubic-bezier(.77,0,.18,1); }
+#intro .half.top { top: 0; } #intro .half.bot { bottom: 0; }
+#intro .stage { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; transition: opacity .35s; }
+#intro .count { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: clamp(90px, 16vw, 200px); line-height: 1; letter-spacing: -.02em;
+                background: linear-gradient(90deg, var(--point), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#intro .count small { font-size: .35em; color: var(--mute); -webkit-text-fill-color: var(--mute); margin-left: 6px; }
+#intro .bar { width: min(360px, 70vw); height: 2px; background: var(--line); margin: 22px auto 14px; overflow: hidden; }
+#intro .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--point), var(--pink)); }
+#intro .load { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; color: var(--mute); height: 18px; letter-spacing: .04em; }
+#intro .hello { font-size: clamp(26px, 4vw, 44px); font-weight: 900; letter-spacing: -1px; line-height: 1.4; min-height: 2.8em; }
+#intro .hello em { font-style: normal; background: linear-gradient(90deg, var(--point), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#intro .skip { position: absolute; right: 22px; bottom: 20px; font-family: 'Oswald', sans-serif; letter-spacing: .12em; font-size: 12px;
+               color: var(--mute); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; background: transparent; cursor: pointer; }
+#intro.open .half.top { transform: translateY(-101%); } #intro.open .half.bot { transform: translateY(101%); }
+#intro.fade .stage, #intro.fade .skip { opacity: 0 !important; }
+#intro.gone { display: none; }
+body.intro-on { overflow: hidden; }
+
+.report { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 18px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.report .rh { display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 6px; }
+.report .rt { font-weight: 900; font-size: 18px; }
+.report .rs { font-size: 12.5px; color: var(--mute); }
+.report .ry { font-family: 'Oswald', sans-serif; letter-spacing: .1em; font-size: 13px; color: var(--sub); }
+.rrow { display: grid; grid-template-columns: 128px 1fr auto 22px; gap: 12px; align-items: center; padding: 13px 0; border-bottom: 1px dashed var(--line); }
+.rrow .rl { font-size: 13.5px; color: var(--sub); }
+.rrow .rb { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
+.rrow .rb i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, var(--point), var(--pink));
+              transition: width 1.1s cubic-bezier(.2,.8,.2,1); }
+.rrow .rv { font-family: 'Oswald', sans-serif; font-size: 15px; white-space: nowrap; text-align: right; min-width: 118px; }
+.rrow .rv .from { color: var(--mute); } .rrow .rv .arrow { color: var(--mute); margin: 0 6px; }
+.rrow .rv b { color: var(--text); font-size: 19px; }
+.rrow .ck { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 900;
+            color: var(--bg); background: var(--mint); transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.rrow.done .ck { transform: scale(1); }
+.report .rf { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.report .rf span { font-size: 12px; color: var(--sub); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+@media (max-width: 560px) { .rrow { grid-template-columns: 1fr auto 22px; } .rrow .rb { grid-column: 1 / -1; grid-row: 2; } .rrow .rv { min-width: 0; } }
+
+.flowcard { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.flowcard .node { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: center; }
+.flowcard .node .h { font-weight: 900; font-size: 14.5px; } .flowcard .node .d { font-size: 12.5px; color: var(--sub); line-height: 1.5; margin-top: 2px; }
+.flowcard .node.ai { border-color: transparent; background: linear-gradient(135deg, rgba(168,152,255,.22), rgba(255,122,182,.22)); }
+.flowcard .down { text-align: center; color: var(--mute); font-size: 18px; line-height: 1; margin: 8px 0; }
+.flowcard .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.flowcard .lab { font-family: 'Oswald', sans-serif; letter-spacing: .1em; font-size: 12px; text-align: center; margin-bottom: 6px; }
+.flowcard .lab.no { color: var(--pink); } .flowcard .lab.ok { color: var(--mint); }
+.flowcard .rule { margin-top: 14px; font-size: 12.5px; color: var(--sub); border-top: 1px dashed var(--line); padding-top: 12px; line-height: 1.7; }
+.flowcard .rule b { color: var(--text); }
+.tiers { display: grid; gap: 10px; }
+.tier { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; }
+.tier .who { font-family: 'Oswald', sans-serif; letter-spacing: .06em; font-size: 15px; }
+.tier .who small { display: block; font-family: 'Noto Sans KR', sans-serif; font-size: 11.5px; color: var(--mute); letter-spacing: 0; }
+.tier .what { font-size: 13px; color: var(--sub); line-height: 1.6; }
+.tier.top { border-color: var(--pink); background: rgba(255,122,182,.07); }
+.bignum { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.bignum div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.bignum b { font-family: 'Oswald', sans-serif; font-size: 30px; display: block; line-height: 1.1; }
+.bignum span { font-size: 12px; color: var(--sub); }
+
+.phases { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 6px; }
+.phase { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.phase .y { font-family: 'Oswald', sans-serif; letter-spacing: .1em; font-size: 12px; color: var(--pink); }
+.phase .h { font-weight: 900; font-size: 15px; margin: 2px 0 6px; }
+.phase .d { font-size: 13px; color: var(--sub); line-height: 1.6; }
+.phase .d b { color: var(--text); font-family: 'Oswald', sans-serif; font-size: 16px; font-weight: 700; }
+.kpi4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.kpi4 div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.kpi4 .t { font-size: 12px; color: var(--mute); }
+.kpi4 .v { font-family: 'Oswald', sans-serif; font-size: 20px; font-weight: 700; margin-top: 2px; }
+.kpi4 .v em { font-style: normal; color: var(--mute); font-size: 14px; margin: 0 4px; }
+.kpi4 .v span { background: linear-gradient(90deg, var(--point), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.kpi4 .n { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+@media (max-width: 560px) { .phases, .kpi4 { grid-template-columns: 1fr; } }
+
+/* 마지막 연락 화면: CONTACT 글자 아래에 LET'S TALK */
+.sec.end { display: block; min-height: 90vh; padding-top: 120px; }
+.sec.end .ghost { position: relative; left: auto; bottom: auto; display: block; margin: 0 0 28px -4px; font-size: clamp(80px, 15vw, 220px); }
+.talk { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: end; border-top: 1px solid var(--line); padding-top: 36px; }
+.talk-r { text-align: right; }
+.talk .big-mail { display: inline-block; margin: 0; }
+.talk .btns { justify-content: flex-end; }
+.foot { margin-top: 80px; font-family: 'Oswald', sans-serif; letter-spacing: .14em; font-size: 12px; color: var(--mute); }
+@media (max-width: 960px) { .talk { grid-template-columns: 1fr; } .talk-r { text-align: left; } .talk .btns { justify-content: flex-start; } }
+
+/* 배경 글자: 화면에 들어오면 네온사인처럼 켜짐 */
+.ghost { transition: -webkit-text-stroke-color .4s, filter .4s; }
+.ghost.lit { -webkit-text-stroke: 1.5px rgba(255,122,182,.55);
+  filter: drop-shadow(0 0 4px rgba(255,122,182,.55)) drop-shadow(0 0 18px rgba(168,152,255,.35));
+  animation: neon-on 1.1s steps(1, end) both; }
+@keyframes neon-on {
+  0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .2; } 20% { opacity: 1; } 24% { opacity: .35; }
+  34% { opacity: 1; } 40% { opacity: .5; } 46%, 100% { opacity: 1; }
+}
+.ghost.lit.hum { animation: neon-hum 5s ease-in-out infinite; }
+@keyframes neon-hum { 0%, 100% { opacity: 1; } 47% { opacity: 1; } 48% { opacity: .7; } 49% { opacity: 1; } 50% { opacity: .85; } 51% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ghost.lit, .ghost.lit.hum { animation: none; } }
+
+/* 큰 글자를 각 화면 맨 위 제목으로 (본문과 안 겹치게) */
+.sec { row-gap: 28px; padding-top: 96px; }
+.sec > .ghost { position: static; grid-column: 1 / -1; order: -2; left: auto; bottom: auto; margin: 0 0 4px -4px;
+                font-size: clamp(56px, 10vw, 150px); line-height: .95; white-space: nowrap; }
+.sec.end > .ghost { font-size: clamp(64px, 13vw, 200px); margin-bottom: 28px; }
+@media (max-width: 960px) { .sec > .ghost { font-size: clamp(44px, 15vw, 90px); white-space: normal; } }
+
+.skills { margin-top: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; display: grid; gap: 14px; }
+.sk .skt { font-family: 'Oswald', 'Noto Sans KR', sans-serif; letter-spacing: .08em; font-size: 12.5px; color: var(--pink); margin-bottom: 8px; }
+.skc { display: flex; flex-wrap: wrap; gap: 7px; }
+.skc span { font-size: 13px; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 5px 11px; }
+.skc.tool span { font-family: 'Oswald', sans-serif; letter-spacing: .06em; color: var(--sub); }
+</style>
+</head>
+<body>
+
+<div id="intro" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="stage" id="introLoad"><div>
+    <div class="count"><span id="introNum">000</span><small>%</small></div>
+    <div class="bar"><i id="introBar"></i></div>
+    <div class="load" id="introText">booting portfolio</div>
+  </div></div>
+  <div class="stage" id="introHello" style="opacity:0"><div class="hello" id="helloText"></div></div>
+  <button class="skip" id="introSkip" type="button">SKIP</button>
+</div>
+
+<div class="topbar"><div class="pill">Current<b id="cur">PROFILE</b></div><a class="pill" href="#contact"><b style="margin:0">CONTACT</b></a></div>
+<nav class="dots" id="dots"></nav>
+
+<section class="sec" id="profile" data-name="PROFILE">
+  <div class="ghost">PROFILE</div>
+  <div class="left reveal">
+    <div class="report">
+      <div class="rh"><div><div class="rt">운영 성과 리포트</div><div class="rs">김동명 · 사업운영</div></div><div class="ry">2025 - 2026</div></div>
+      <div class="rrow" data-to="21.47" data-dec="2" data-unit="%" data-fill="100">
+        <div class="rl">스트리머 IP 매출 비중</div>
+        <div class="rb"><i></i></div>
+        <div class="rv"><span class="from">5%</span><span class="arrow">→</span><b>0%</b></div>
+        <div class="ck">✓</div>
+      </div>
+      <div class="rrow" data-to="137.56" data-dec="2" data-unit="%" data-fill="100">
+        <div class="rl">매출 목표 달성률</div>
+        <div class="rb"><i></i></div>
+        <div class="rv"><span class="from">100%</span><span class="arrow">→</span><b>0%</b></div>
+        <div class="ck">✓</div>
+      </div>
+      <div class="rrow" data-to="-50" data-dec="0" data-unit="%" data-fill="50">
+        <div class="rl">콘텐츠 심사 리소스</div>
+        <div class="rb"><i></i></div>
+        <div class="rv"><span class="from">100%</span><span class="arrow">→</span><b>0%</b></div>
+        <div class="ck">✓</div>
+      </div>
+      <div class="rrow" data-to="5" data-dec="0" data-unit="분" data-fill="100">
+        <div class="rl">출시 배너 제작 시간</div>
+        <div class="rb"><i></i></div>
+        <div class="rv"><span class="from">1일</span><span class="arrow">→</span><b>0분</b></div>
+        <div class="ck">✓</div>
+      </div>
+      <div class="rrow" data-to="88" data-dec="0" data-unit="%" data-fill="88">
+        <div class="rl">카테고리 분류 정확도</div>
+        <div class="rb"><i></i></div>
+        <div class="rv"><span class="from">57%</span><span class="arrow">→</span><b>0%</b></div>
+        <div class="ck">✓</div>
+      </div>
+      <div class="rf"><span>MCN·스트리머 협업</span><span>신규 가입자 10만 명</span><span>서포터즈 완주율 93%</span></div>
+    </div>
+    <div class="skills">
+      <div class="sk"><div class="skt">핵심 역량</div>
+        <div class="skc"><span>플랫폼 파트너십</span><span>IP 제휴</span><span>프로모션 기획</span><span>운영 프로세스 설계</span><span>데이터 분석</span><span>CX 개선</span></div></div>
+      <div class="sk"><div class="skt">도구</div>
+        <div class="skc tool"><span>Python</span><span>Claude</span><span>Gemini</span><span>Notion</span><span>JIRA</span><span>Slack</span></div></div>
+    </div>
+  </div>
+  <div class="right reveal">
+    <div class="label">BUSINESS OPERATIONS</div>
+    <h1>운영 문제를 숫자로 찾고,<br>필요한 도구는<br>직접 만듭니다</h1>
+    <p>이모티콘 마켓을 운영하며 새 사업 모델을 만들고, 반복 업무는 도구로 바꿔 왔습니다.
+    AI는 써야 할 곳과 쓰지 말아야 할 곳을 측정해서 고릅니다.</p>
+    <div style="margin-top:22px"><b style="font-size:22px">김동명</b>
+      <span style="color:var(--mute);margin-left:10px;font-size:14px">96kdm@naver.com</span></div>
+    <div style="color:var(--sub);font-size:14px;margin-top:2px">사업 기획부터 실행까지 연결하는 사업운영자 · 경력 4년 11개월</div>
+    <div class="career">
+      <div class="job">
+        <div class="when">2025.02 - 재직중</div>
+        <div><div class="co">오지큐<small>사업운영</small></div>
+          <ul>
+            <li>MCN·스트리머 IP 협업 모델 구축: 매출 목표 137.56% 달성, 신규 가입자 10만 명, 스트리머 이모티콘 매출 비중 5% → 21.47%</li>
+            <li>크리에이터 서포터즈·공동 챌린지 기획: 완주율 93%, 활동 기간 매출 145% 증가, 챌린지 누적 876명</li>
+            <li>AI 콘텐츠 심사 도입(2025)·Gemini 이미지 자동 심사 고도화(2026): 심사 리소스 50% 감소, 일평균 처리량 +41%</li>
+          </ul></div>
+      </div>
+      <div class="job">
+        <div class="when">2023.08 - 2024.12</div>
+        <div><div class="co">크몽<small>CX기획</small></div>
+          <ul><li>비승인 문의 유형 분석으로 개선 프로젝트 기획, 비승인 문의율 24.7% 감소</li></ul></div>
+      </div>
+      <div class="job">
+        <div class="when">2021.12 - 2023.08</div>
+        <div><div class="co">브레이브모바일 (숨고)<small>CX</small></div>
+          <ul><li>고객 분쟁 케이스 구조화와 운영 프로세스 개선, 분쟁 접수율 32% 감소</li>
+              <li>플랫폼 커뮤니티 기능 기획·런칭, 카테고리별 VOC 수집 체계 확보</li></ul></div>
+      </div>
+    </div>
+    <div class="btns"><a class="btn main" href="#ip">대표 프로젝트 보기</a><a class="btn" href="#tools">운영 도구 보기</a></div>
+  </div>
+</section>
+
+<section class="sec" id="ip" data-name="IP BUSINESS">
+  <div class="ghost">IP BUSINESS</div>
+  <div class="left reveal">
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/market.webp" target="_blank"><img src="img/market.webp" alt="마켓 홈 스트리머 이모티콘 기획전" loading="lazy"></a>
+      <figcaption>SOOP OGQ이모티콘 · 마켓 홈 (예시 화면) · ogqmarket.sooplive.co.kr</figcaption></figure>
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/streamer_list.webp" target="_blank"><img src="img/streamer_list.webp" alt="스트리머 이모티콘 목록" loading="lazy"></a>
+      <figcaption>SOOP OGQ이모티콘 · 스트리머 카테고리 (예시 화면)</figcaption></figure>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 01 · 2025 · 사업 기획</div>
+    <h2>스트리머 IP<br>이모티콘 확장</h2>
+    <p class="lead">매출 비중 5%였던 스트리머 이모티콘을 마켓 매출의 21%로 키웠습니다</p>
+    <p>마켓에는 상품은 많았지만 팬덤을 데려올 대형 IP가 비어 있었습니다. 2025년 스트리머 이모티콘 IP 확장 모델을 기획하고,
+    스트리머와 MCN에 직접 연락해 협업을 만들었습니다. 팬이 직접 참여하는 공모전을 새로 만들어
+    스트리머의 팬덤이 마켓 안에서 계속 창작하고 구매하는 구조를 만들었습니다.</p>
+    <div class="ba"><span class="b">5%</span><span class="arr">→</span><span class="a">21.47%</span><span class="c">스트리머 이모티콘 매출 비중, 마켓 전체 기준 (2024 → 2025)</span></div>
+    <ul class="points">
+      <li>스트리머·MCN 직접 컨택, <b>스트리머 25명과 협업</b>, 파트너사 전담 대응과 KPI 설계</li>
+      <li>매출 목표 <b>137.56% 달성</b>, 외부 팬덤 유입으로 <b>신규 가입자 10만 명</b></li>
+      <li>팬 공모전 신설, <b>25회 진행 · 회당 약 100명 참여</b></li>
+      <li>공모전 출신 이모티콘 <b>30종 출시</b></li>
+    </ul>
+    <div class="chips"><span class="chip">BIZ PLANNING</span><span class="chip">IP PARTNERSHIP</span><span class="chip">FANDOM</span></div>
+  </div>
+</section>
+
+<section class="sec" id="promo" data-name="PROMOTION">
+  <div class="ghost">PROMOTION</div>
+  <div class="left reveal">
+    <div class="bignum">
+      <div><b>876명</b><span>공동 챌린지 2회 누적 참여</span></div>
+      <div><b>93%</b><span>서포터즈 완주율</span></div>
+      <div><b>+145%</b><span>서포터즈 기간 전체 매출</span></div>
+    </div>
+    <div class="tiers" style="margin-top:12px">
+      <div class="tier"><div class="who">CHALLENGE<small>창작자 유입</small></div><div class="what">창작자 커뮤니티와 공동 콘텐츠 제작 챌린지 2회 · 스티커 540명, 움직이는 이모티콘 336명</div></div>
+      <div class="tier"><div class="who">SUPPORTERS<small>신입 작가 정착</small></div><div class="what">크리에이터 15명 커뮤니티 · SNS 미션 가이드 · 오프라인 간담회</div></div>
+      <div class="tier"><div class="who">PURCHASE<small>구매 전환</small></div><div class="what">구매자 대상 이벤트로 구매 전환과 재구매 유도</div></div>
+    </div>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 02 · 프로모션 · 커뮤니티</div>
+    <h2>창작자를 모으고,<br>구매로 이어지게</h2>
+    <p class="lead">만드는 사람과 사는 사람이 같이 늘어야 마켓이 돌아갑니다</p>
+    <p>자체 마케팅 채널이 부족해 신규 창작자를 모으기 어려웠습니다. 이미 채널과 크리에이터를 가진 이모티콘 창작자 커뮤니티와
+    공동 챌린지를 기획해 창작자를 데려오고, 신입 작가가 자리 잡도록 돕는 서포터즈와 구매자 대상 이벤트까지 함께 설계했습니다.
+    혜택 구조, 심사 기준, 정산 기준을 직접 만들어 운영했습니다.</p>
+    <ul class="points">
+      <li>창작자 커뮤니티와 <b>공동 콘텐츠 제작 챌린지</b> 2회, <b>누적 876명</b> 참여 (블로그용 스티커 540명 · 움직이는 이모티콘 336명)</li>
+      <li><b>크리에이터 서포터즈</b> 15명 커뮤니티 설계, SNS 미션 가이드·오프라인 간담회 · 완주율 <b>93%</b>, 활동 기간 매출 <b>145% 증가</b></li>
+      <li>장기 운영 가능한 커뮤니티와 <b>VOC 수집 체계</b> 수립</li>
+      <li>구매자 대상 <b>구매 프로모션</b>으로 구매 전환과 재구매 유도</li>
+    </ul>
+    <div class="chips"><span class="chip">제휴 기획</span><span class="chip">혜택 설계</span><span class="chip">커뮤니티 운영</span><span class="chip">심사 기준 수립</span></div>
+  </div>
+</section>
+
+<section class="sec" id="review" data-name="AI REVIEW">
+  <div class="ghost">AI REVIEW</div>
+  <div class="left reveal">
+    <div class="flowcard">
+      <div class="node"><div class="h">크리에이터 이미지 제출</div></div>
+      <div class="down">↓</div>
+      <div class="node ai"><div class="h">Gemini 1차 판정</div><div class="d">운영 정책과 반려 사례로 정리한 명시적 규칙 기준</div></div>
+      <div class="down">↓</div>
+      <div class="split">
+        <div><div class="lab no">AI 반려</div>
+          <div class="node"><div class="h">운영자 심사 대기열</div><div class="d">바로 반려하지 않음 · AI 반려 사유를 심사 화면에 참고로 표시 · 하루 10건 안팎</div></div></div>
+        <div><div class="lab ok">AI 통과</div>
+          <div class="node"><div class="h">자동 승인 예약</div><div class="d">제출 다음 날부터 평일 10일째 오전 10시 자동 승인·판매 시작</div></div></div>
+      </div>
+      <div class="rule"><b>운영자 처리가 항상 우선</b> · 예정일 전 직접 승인·반려 가능 · 보류하거나 리뷰어에게 배정하면 자동 승인 취소 · 우선 심사·판매 예약 건은 제외<br>
+      <b>심사 화면</b> · '자동 승인 예정 MM.DD 10:00' 표시 · '자동 승인 예정만' 토글 · 처리자 '자동 승인' 이력</div>
+    </div>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 03 · 2025 도입 → 2026 고도화</div>
+    <h2>콘텐츠 심사<br>AI 자동화</h2>
+    <p class="lead">AI가 거르고, 사람은 판단이 필요한 건만 봅니다</p>
+    <p>AI 생성 이미지가 늘면서 일일 심사 요청이 372건에서 2,259건으로 여섯 배 가까이 늘었습니다.
+    2025년에는 밀린 심사를 먼저 정상화하고 심사 기준을 명시적 규칙으로 정리해 AI 심사를 도입했고,
+    2026년에는 Gemini 기반 이미지 자동 심사로 고도화했습니다. AI가 반려한 건은 곧바로 반려하지 않고 운영자 대기열로 보내
+    잘못된 자동 반려를 막고, 통과한 건은 자동 승인되게 해서 사람이 모든 건을 보지 않아도 되게 만들었습니다.</p>
+    <div class="phases">
+      <div class="phase"><div class="y">2025 · 도입</div><div class="h">정상화 + 규칙 기반 AI 심사</div>
+        <div class="d">적재 심사 <b>27,000건</b>·CS <b>900건</b> 14일 처리<br>심사 리소스 <b>-50%</b></div></div>
+      <div class="phase"><div class="y">2026.11 · 고도화</div><div class="h">Gemini 이미지 자동 심사</div>
+        <div class="d">도입 당일 대기 <b>6,571건</b> 해소<br>일평균 처리량 <b>+41%</b></div></div>
+    </div>
+    <div class="kpi4">
+      <div><div class="t">일일 심사 요청 (2025.06 → 2026.11)</div><div class="v">372<em>→</em><span>2,259건</span></div><div class="n">AI 생성 이미지 유입으로 약 6배</div></div>
+      <div><div class="t">이미지 일평균 처리 (2026.10 → 11)</div><div class="v">1,346<em>→</em><span>1,903건</span></div><div class="n">+41%</div></div>
+      <div><div class="t">월간 처리 수지 (처리 − 요청)</div><div class="v">−8,795<em>→</em><span>+1,414건</span></div><div class="n">처리량이 유입을 넘어선 첫 달</div></div>
+      <div><div class="t">누적 이미지 대기 (11/8 → 11/29)</div><div class="v">20,252<em>→</em><span>14,816건</span></div><div class="n">27% 감소</div></div>
+    </div>
+    <ul class="points">
+      <li>AI 반려는 <b>운영자 검토 후 확정</b>, AI 통과는 <b>평일 10일째 자동 승인</b> · 운영자 처리 우선 원칙</li>
+      <li>심사 화면에 자동 승인 예정일·토글·처리 이력을 더해 <b>사람과 AI의 처리 상태를 한눈에</b></li>
+    </ul>
+    <div class="chips"><span class="chip">프로세스 설계</span><span class="chip">GEMINI</span><span class="chip">심사 정책</span><span class="chip">운영 데이터 분석</span></div>
+  </div>
+</section>
+
+<section class="sec" id="banner" data-name="BANNER">
+  <div class="ghost">BANNER</div>
+  <div class="left reveal">
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/banner_result.webp" target="_blank"><img src="img/banner_result.webp" alt="배너 생성 결과" loading="lazy"></a>
+      <figcaption>시안별 결과 · 지면 규격과 용량 확인, 움직이는 배너, zip으로 한 번에 받기</figcaption></figure>
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/banner_tool.webp" target="_blank"><img src="img/banner_tool.webp" alt="배너 생성기 입력 화면" loading="lazy"></a>
+      <figcaption>이모티콘 24종 zip과 문구 입력, 지면별 금지 영역 안내</figcaption></figure>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 04 · 업무 자동화</div>
+    <h2>이모티콘 출시<br>배너 생성기</h2>
+    <p class="lead">배너 한 장에 하루, 이제 7개 지면을 5분에</p>
+    <p>이모티콘이 출시될 때마다 지면별 규격 배너가 필요했고, 디자인팀에 요청하면 지면당 하루씩 걸렸습니다.
+    이모티콘 24종 세트를 올리면 모바일·웹 지면과 인스타그램 게시물까지 7개 규격 배너를 한 번에 만드는 도구를 만들었습니다.
+    설치 없이 브라우저에서 열리는 파일 하나라서 운영팀 누구나 씁니다.</p>
+    <div class="ba"><span class="b">1일</span><span class="arr">→</span><span class="a">5분</span><span class="c">지면당 디자인 요청 → 7개 지면 전체</span></div>
+    <ul class="points">
+      <li>움직이는 이모티콘은 <b>움직이는 배너</b>로 생성</li>
+      <li>지면별 가이드(크기, 문구 위치, 배경색 제한) 반영, 홍보 문구 직접 입력</li>
+      <li>운영팀 4명 매주 사용, <b>월 약 120장</b>을 디자인 요청 없이 제작</li>
+    </ul>
+    <div class="chips"><span class="chip">AUTOMATION</span><span class="chip">INTERNAL TOOL</span><span class="chip">HTML · JS</span></div>
+  </div>
+</section>
+
+<section class="sec" id="category" data-name="CATEGORY">
+  <div class="ghost">CATEGORY</div>
+  <div class="left reveal">
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/dict.jpg" target="_blank"><img src="img/dict.jpg" alt="사전 수정안" loading="lazy"></a>
+      <figcaption>사전 수정안 · 추가·이동·삭제할 태그와 사용 횟수</figcaption></figure>
+    <div class="shot2">
+      <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+        <a href="img/cards.jpg" target="_blank"><img src="img/cards.jpg" alt="콘텐츠별 수정 제안" loading="lazy"></a>
+        <figcaption>콘텐츠별 수정 제안과 근거</figcaption></figure>
+      <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+        <a href="img/subcat.jpg" target="_blank"><img src="img/subcat.jpg" alt="하위 카테고리 제안" loading="lazy"></a>
+        <figcaption>AI 하위 카테고리 제안</figcaption></figure>
+    </div>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 05 · 데이터 품질 · AI</div>
+    <h2>카테고리 검수와<br>태그 사전 개선</h2>
+    <p class="lead">AI를 콘텐츠마다 쓰지 않고, 사전을 고치는 데 한 번 썼습니다</p>
+    <p>자동 분류는 '카테고리 관리 태그' 사전에 처음 걸린 태그로 카테고리를 정합니다. 사전을 진단해 보니 태그가 하나도 없는 카테고리,
+    여러 카테고리에 중복된 태그, 크리에이터가 쓰지 않는 전문 용어가 섞여 있었습니다. 실제로 쓰인 태그만 AI가 판정하게 해서 사전 수정안을 만들고,
+    아무 데나 붙는 노출용 태그는 데이터로 찾아 뺐습니다.</p>
+    <div class="flow">
+      <div class="f"><div class="k">01</div><div class="h">사전 진단</div><div class="d">빈 카테고리, 중복·엉뚱한 태그</div></div>
+      <div class="f"><div class="k">02</div><div class="h">태그 AI 판정</div><div class="d">실제로 쓰인 태그 365개</div></div>
+      <div class="f"><div class="k">03</div><div class="h">노출용 태그 정리</div><div class="d">다른 태그와 주제가 안 맞는 태그 제외</div></div>
+      <div class="f"><div class="k">04</div><div class="h">정확도 88%</div><div class="d">이후 분류는 기존 규칙으로 자동</div></div>
+    </div>
+    <div class="ba"><span class="b">57%</span><span class="arr">→</span><span class="a">88%</span><span class="c">분류 정확도, 조정에 쓰지 않은 평가용 2,500건 기준</span></div>
+    <ul class="points">
+      <li>사전 수정안 <b>추가 143 · 이동 14 · 삭제 110</b>, 태그 없는 카테고리 8 → 1</li>
+      <li>처음엔 규칙이 AI를 이겼지만, 실제 사전 구조로 다시 실험하니 결과가 뒤집힘 → <b>측정으로 방식을 정함</b></li>
+      <li>카테고리 33개 하위 카테고리 제안, 경계가 모호한 카테고리 쌍 발견</li>
+    </ul>
+    <div class="chips"><span class="chip">DATA QUALITY</span><span class="chip">CLAUDE API</span><span class="chip">PYTHON</span><span class="chip">EVALUATION</span></div>
+  </div>
+</section>
+
+<section class="sec" id="agent" data-name="AI AGENT">
+  <div class="ghost">AI AGENT</div>
+  <div class="left reveal">
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/admin.jpg" target="_blank"><img src="img/admin.jpg" alt="어드민 질문 에이전트 답변" loading="lazy"></a>
+      <figcaption>"6월에 반려가 왜 이렇게 많았어?" → SQL 5회 실행, 반려 사유별 표와 해석</figcaption></figure>
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/admin_chart.jpg" target="_blank"><img src="img/admin_chart.jpg" alt="월별 업로드 추이 차트" loading="lazy"></a>
+      <figcaption>"월별 업로드 수 추이 보여줘" → 조회 결과를 표와 막대그래프로 자동 시각화</figcaption></figure>
+  </div>
+  <div class="right reveal">
+    <div class="label">PROJECT 06 · AI 에이전트</div>
+    <h2>어드민 질문<br>에이전트</h2>
+    <p class="lead">평소 말투로 물으면 SQL을 직접 짜서 답합니다</p>
+    <p>운영 데이터가 필요할 때마다 직접 세거나 개발자에게 요청해야 했습니다. 질문하면 AI가 SQL을 작성·실행하고,
+    에러가 나면 스스로 고쳐서 표와 요약으로 답하는 에이전트를 만들었습니다. 회사 DB에 붙일 것을 전제로 안전장치부터 설계했습니다.</p>
+    <div class="ba"><span class="a">47/47</span><span class="c">평가 문항 정답 · 여러 단계 질문, 오타, 함정, 개인정보 우회 시도 포함 · 질문당 평균 약 5초</span></div>
+    <ul class="points">
+      <li>읽기 전용 연결, 조회만 허용, <b>개인정보 컬럼은 DB 엔진 단계에서 차단</b></li>
+      <li>에러가 나면 메시지를 읽고 <b>SQL을 스스로 고쳐서</b> 다시 실행</li>
+      <li>이름이 비슷하면 후보를 모두 보여주고, 기준(기간·날짜)을 답변에 밝힘</li>
+    </ul>
+    <div class="chips"><span class="chip">TEXT → SQL</span><span class="chip">CLAUDE API</span><span class="chip">SQLITE</span><span class="chip">STREAMLIT</span></div>
+  </div>
+</section>
+
+<section class="sec" id="tools" data-name="TOOLS">
+  <div class="ghost">TOOLS</div>
+  <div class="left reveal">
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/report.jpg" target="_blank"><img src="img/report.jpg" alt="월간 리포트" loading="lazy"></a>
+      <figcaption>6월 리포트 · 규칙이 찾은 특이사항과 AI 코멘트</figcaption></figure>
+    <figure class="shot"><div class="tb"><i></i><i></i><i></i></div>
+      <a href="img/notice.jpg" target="_blank"><img src="img/notice.jpg" alt="반려 안내문" loading="lazy"></a>
+      <figcaption>심사자 메모를 반영한 안내문과 자동 검사 결과</figcaption></figure>
+  </div>
+  <div class="right reveal">
+    <div class="label">TOOLS</div>
+    <h2>매주 쓰는<br>운영 도구</h2>
+    <p>반복되는 보고와 커뮤니케이션을 줄이는 작은 도구들입니다.</p>
+    <div class="tools">
+      <div class="tool"><h3>월간 운영 리포트</h3>
+        <p>업로드·심사·매출·태그를 집계하고 지난달·3개월 평균과 비교해 특이사항을 찾습니다. AI는 집계표에 있는 숫자로만 코멘트를 쓰고, 다른 숫자가 나오면 자동으로 걸러냅니다.</p>
+        <div class="k">버튼 한 번으로 월간 리포트 · 6월 반려 급증 원인 자동 포착</div></div>
+      <div class="tool"><h3>반려 안내문 생성기</h3>
+        <p>반려 사유와 심사자 메모로 크리에이터에게 보낼 안내문과 수정 체크리스트를 만듭니다. 정책 문구는 운영팀이 정하고, 보내기 전 금지 표현·누락을 자동 검사합니다.</p>
+        <div class="k">하루 반려분 일괄 작성 · 보내기 전 자동 검사</div></div>
+      <div class="tool"><h3>채용공고 맞춤 지원서 도우미</h3>
+        <p>공고 분석, 회사 리서치, 경력 매칭, 초안 작성을 단계별로 처리합니다.</p>
+        <div class="k">경력에 없는 숫자 자동 경고</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how" data-name="HOW I WORK">
+  <div class="ghost">HOW I WORK</div>
+  <div class="left reveal">
+    <div class="label">HOW I WORK</div>
+    <h2>일하는 방식</h2>
+    <p>운영 현장에서 문제를 찾고, 숫자로 확인한 뒤, 가장 단순한 방법부터 써서 팀이 실제로 쓰게 만듭니다.</p>
+    <p class="note">구현에는 Claude Code를 활용했고, 문제 정의·안전장치·평가 기준은 직접 설계했습니다.</p>
+  </div>
+  <div class="right reveal">
+    <div class="steps">
+      <div class="step"><div class="k">01</div><h3>현장에서 문제 찾기</h3><p>매주 반복되는 요청, 자주 틀리는 분류처럼 손이 많이 가는 곳부터 봅니다.</p></div>
+      <div class="step"><div class="k">02</div><h3>숫자로 확인하기</h3><p>얼마나 자주, 얼마나 틀리는지 먼저 재고 기준선을 잡습니다.</p></div>
+      <div class="step"><div class="k">03</div><h3>단순한 방법부터</h3><p>규칙으로 되면 규칙으로, AI가 이길 때만 AI를 씁니다.</p></div>
+      <div class="step"><div class="k">04</div><h3>팀이 쓰게 만들기</h3><p>설치 없이 열리는 화면, 짧은 문구, 안전장치까지 넣습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec end" id="contact" data-name="CONTACT">
+  <div class="ghost">CONTACT</div>
+  <div class="talk reveal">
+    <div>
+      <div class="label">LET'S TALK</div>
+      <h2>함께 일할 기회를<br>찾고 있습니다</h2>
+      <p>프로젝트에 대해 더 궁금한 점이 있으면 편하게 연락 주세요.</p>
+    </div>
+    <div class="talk-r">
+      <a class="big-mail" href="mailto:96kdm@naver.com">96kdm@naver.com</a>
+      <div class="btns"><a class="btn main" href="mailto:96kdm@naver.com">메일 보내기</a><a class="btn" href="#profile">처음으로</a></div>
+    </div>
+  </div>
+  <div class="foot">KIM DONGMYEONG · BUSINESS OPERATIONS PORTFOLIO · 2026</div>
+</section>
+
+<script>
+// 첫 화면 운영 리포트: 막대가 차오르고 숫자가 올라감
+function playReport() {
+  document.querySelectorAll('.rrow').forEach((row, k) => {
+    const to = parseFloat(row.dataset.to), dec = +row.dataset.dec, unit = row.dataset.unit, b = row.querySelector('b');
+    setTimeout(() => {
+      row.querySelector('.rb i').style.width = row.dataset.fill + '%';
+      const t0 = performance.now(), dur = 1000;
+      (function f(now) {
+        const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        b.textContent = (to < 0 ? '-' : '') + (Math.abs(to) * e).toFixed(dec) + unit;
+        if (p < 1) requestAnimationFrame(f); else row.classList.add('done');
+      })(t0);
+    }, k * 220);
+  });
+}
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) {
+  document.querySelectorAll('.rrow').forEach(row => {
+    const to = parseFloat(row.dataset.to);
+    row.querySelector('b').textContent = (to < 0 ? '-' : '') + Math.abs(to).toFixed(+row.dataset.dec) + row.dataset.unit;
+    row.querySelector('.rb i').style.width = row.dataset.fill + '%'; row.classList.add('done');
+  });
+} else {
+  // 인트로가 끝나고, 카드가 화면에 보일 때 시작 (모바일에선 카드가 아래쪽에 있음)
+  addEventListener('introDone', () => {
+    const ob = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); setTimeout(playReport, 200); } }, { threshold: .35 });
+    ob.observe(document.querySelector('.report'));
+  }, { once: true });
+  setTimeout(() => { if (!document.body.classList.contains('intro-on')) dispatchEvent(new Event('introDone')); }, 0);
+}
+
+const secs = [...document.querySelectorAll('.sec')];
+const dots = document.getElementById('dots'), cur = document.getElementById('cur');
+secs.forEach(s => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = `<span>${s.dataset.name}</span>`; dots.appendChild(a); });
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const i = secs.indexOf(e.target); cur.textContent = e.target.dataset.name;
+  [...dots.children].forEach((d, j) => d.classList.toggle('on', i === j));
+}), { rootMargin: '-45% 0px -45% 0px' });
+secs.forEach(s => io.observe(s));
+const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+
+// ---------- 첫 진입 화면 ----------
+(function () {
+  const box = document.getElementById('intro');
+  let seen = false;
+  try { seen = sessionStorage.getItem('introSeen') === '1'; } catch (e) {}
+  if (seen || matchMedia('(prefers-reduced-motion: reduce)').matches) { box.classList.add('gone'); return; }
+  document.body.classList.add('intro-on');
+  const num = document.getElementById('introNum'), bar = document.getElementById('introBar'), txt = document.getElementById('introText');
+  const loadStage = document.getElementById('introLoad'), helloStage = document.getElementById('introHello'), hello = document.getElementById('helloText');
+  const steps = ['loading IP BUSINESS', 'loading PROMOTION', 'loading AI REVIEW', 'loading BANNER', 'loading CATEGORY', 'loading AI AGENT', 'loading TOOLS', 'ready'];
+  let done = false, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function finish() {
+    if (done) return; done = true; timers.forEach(clearTimeout);
+    try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
+    box.classList.add('fade');                       // 1) 글자 먼저 사라지고
+    setTimeout(() => {                                // 2) 그다음 화면이 위아래로 갈라짐
+      box.classList.add('open'); document.body.classList.remove('intro-on');
+      setTimeout(() => dispatchEvent(new Event('introDone')), 500);
+      setTimeout(() => box.classList.add('gone'), 950);
+    }, 380);
+  }
+  // 1) 0 → 100%
+  const dur = 1500, t0 = performance.now();
+  (function frame(now) {
+    if (done) return;
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = Math.round(e * 100);
+    num.textContent = String(v).padStart(3, '0'); bar.style.width = v + '%';
+    txt.textContent = steps[Math.min(steps.length - 1, Math.floor(e * steps.length))];
+    if (p < 1) requestAnimationFrame(frame); else later(sayHello, 250);
+  })(t0);
+  // 2) 인사 타이핑
+  function sayHello() {
+    loadStage.style.opacity = 0;
+    setTimeout(() => { helloStage.style.opacity = 1; }, 380);
+    const parts = [['', '안녕하세요,'], ['br', ''], ['', '사업운영 '], ['em', '김동명'], ['', '입니다']];
+    const total = parts.reduce((a, [, t]) => a + t.length, 0);
+    let i = 0;
+    later(function type() {
+      if (done) return;
+      i++; let left = i, out = '';
+      for (const [k, t] of parts) {
+        if (k === 'br') { if (left > 0) out += '<br>'; continue; }
+        if (left <= 0) break;
+        const c = t.slice(0, left); left -= t.length;
+        out += k === 'em' ? `<em>${c}</em>` : c;
+      }
+      hello.innerHTML = out;
+      if (i < total) later(type, 70); else later(finish, 800);
+    }, 420);
+  }
+  document.getElementById('introSkip').addEventListener('click', finish);
+  box.addEventListener('click', finish);
+  addEventListener('keydown', finish, { once: true });
+  addEventListener('wheel', finish, { once: true, passive: true });
+  addEventListener('touchmove', finish, { once: true, passive: true });
+})();
+
+// 배경 글자 네온 켜기: 섹션이 화면에 들어오면 깜빡이며 켜지고, 이후 가끔 은은하게 떨림
+const neon = new IntersectionObserver(es => es.forEach(e => {
+  const g = e.target.querySelector('.ghost');
+  if (!g || !e.isIntersecting || g.classList.contains('lit')) return;
+  g.classList.add('lit');
+  setTimeout(() => g.classList.add('hum'), 1200);
+}), { threshold: .3 });
+document.querySelectorAll('.sec').forEach(sec => neon.observe(sec));
+</script>
+</body>
+</html>
