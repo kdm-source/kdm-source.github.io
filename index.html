@@ -520,7 +520,7 @@ body.intro-on { overflow: hidden; }
     <div class="ba"><span class="b">57%</span><span class="arr">→</span><span class="a">88%</span><span class="c">분류 정확도, 조정에 쓰지 않은 평가용 2,500건 기준</span></div>
     <ul class="points">
       <li>사전 수정안 <b>추가 143 · 이동 14 · 삭제 110</b>, 태그 없는 카테고리 8 → 1</li>
-      <li>처음엔 규칙이 AI를 이겼지만, 실제 사전 구조로 다시 실험하니 결과가 뒤집힘 → <b>측정으로 방식을 정함</b></li>
+      <li>콘텐츠마다 AI를 돌리지 않고 <b>사전만 한 번 고쳐서</b>, 이후 분류는 기존 규칙으로 계속 자동 처리</li>
       <li>카테고리 33개 하위 카테고리 제안, 경계가 모호한 카테고리 쌍 발견</li>
     </ul>
     <div class="chips"><span class="chip">DATA QUALITY</span><span class="chip">CLAUDE API</span><span class="chip">PYTHON</span><span class="chip">EVALUATION</span></div>
@@ -541,7 +541,7 @@ body.intro-on { overflow: hidden; }
     <div class="label">PROJECT 06 · AI 에이전트</div>
     <h2>어드민 질문<br>에이전트</h2>
     <p class="lead">평소 말투로 물으면 SQL을 직접 짜서 답합니다</p>
-    <p>운영 데이터가 필요할 때마다 직접 세거나 개발자에게 요청해야 했습니다. 질문하면 AI가 SQL을 작성·실행하고,
+    <p>운영 데이터가 필요할 때마다 직접 수기로 세거나 개발자에게 요청해야 했습니다. 질문하면 AI가 SQL을 작성·실행하고,
     에러가 나면 스스로 고쳐서 표와 요약으로 답하는 에이전트를 만들었습니다. 회사 DB에 붙일 것을 전제로 안전장치부터 설계했습니다.</p>
     <div class="ba"><span class="a">47/47</span><span class="c">평가 문항 정답 · 여러 단계 질문, 오타, 함정, 개인정보 우회 시도 포함 · 질문당 평균 약 5초</span></div>
     <ul class="points">
@@ -574,9 +574,6 @@ body.intro-on { overflow: hidden; }
       <div class="tool"><h3>반려 안내문 생성기</h3>
         <p>반려 사유와 심사자 메모로 크리에이터에게 보낼 안내문과 수정 체크리스트를 만듭니다. 정책 문구는 운영팀이 정하고, 보내기 전 금지 표현·누락을 자동 검사합니다.</p>
         <div class="k">하루 반려분 일괄 작성 · 보내기 전 자동 검사</div></div>
-      <div class="tool"><h3>채용공고 맞춤 지원서 도우미</h3>
-        <p>공고 분석, 회사 리서치, 경력 매칭, 초안 작성을 단계별로 처리합니다.</p>
-        <div class="k">경력에 없는 숫자 자동 경고</div></div>
     </div>
   </div>
 </section>
